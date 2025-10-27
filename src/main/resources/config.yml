@@ -1,0 +1,12 @@
+cooldowns:
+  gkit-cooldown: 86400000
+  kit-cooldown: 86400000
+  egkit-cooldown: 86400000
+  
+gui:
+  regular-kits-title: "&8Available Kits"
+  gkits-title: "&8Global Kits"
+  ekits-title: "&8Evolving Kits"
+  
+database:
+  file: "kits.db"

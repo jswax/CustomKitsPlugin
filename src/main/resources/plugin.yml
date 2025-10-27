@@ -1,0 +1,102 @@
+name: CustomKits
+version: '${project.version}'
+main: com.customkits.CustomKits
+api-version: '1.21'
+author: Owner
+
+commands:
+  kits:
+    description: Open the kits GUI
+    usage: /kits
+    permission: customkits.kits
+  kit:
+    description: Claim a kit
+    usage: /kit <name>
+    permission: customkits.kit.use
+  resetkits:
+    description: Reset all kit cooldowns for a player
+    usage: /resetkits [player]
+    permission: customkits.resetkits
+    aliases: [resetkit]
+  createkit:
+    description: Create a kit
+    usage: /createkit <name>
+    permission: customkits.createkit
+  deletekit:
+    description: Delete a kit
+    usage: /deletekit <name>
+    permission: customkits.deletekit
+  kitadditems:
+    description: Add items from inventory to a kit
+    usage: /kitadditems <name>
+    permission: customkits.createkit
+  gkitset:
+    description: Add items from inventory to a global kit
+    usage: /gkitset <name>
+    permission: customkits.createkit
+  ekitset:
+    description: Add items from inventory to an evolving kit
+    usage: /ekitset <name>
+    permission: customkits.createegkit
+  gkit:
+    description: Claim a global kit
+    usage: /gkit <name>
+    permission: customkits.gkit.use
+  createegkit:
+    description: Create an evolving kit
+    usage: /createegkit <name>
+    permission: customkits.createegkit
+  deleteegkit:
+    description: Delete an evolving kit
+    usage: /deleteegkit <name>
+    permission: customkits.deleteegkit
+  ekits:
+    description: Open evolving kits GUI
+    usage: /ekits
+    permission: customkits.ekits
+  gkits:
+    description: Open global kits GUI
+    usage: /gkits
+    permission: customkits.gkits
+
+permissions:
+  customkits.*:
+    description: All permissions
+    default: false
+    children:
+      customkits.kit.use: true
+      customkits.gkit.use: true
+      customkits.createkit: true
+      customkits.deletekit: true
+      customkits.createegkit: true
+      customkits.deleteegkit: true
+      customkits.ekits: true
+      customkits.gkits: true
+      customkits.resetkits: true
+  customkits.kit.use:
+    description: Use regular kits (also grants customkits.kit.* permission)
+    default: true
+  customkits.kit.<kitname>:
+    description: Permission to use a specific kit
+    default: true
+  customkits.gkit.use:
+    description: Use global kits
+    default: false
+  customkits.createkit:
+    description: Create kits
+    default: op
+  customkits.deletekit:
+    description: Delete kits
+    default: op
+  customkits.createegkit:
+    description: Create evolving kits
+    default: op
+  customkits.deleteegkit:
+    description: Delete evolving kits
+    default: op
+  customkits.ekits:
+    description: View evolving kits
+    default: false
+  customkits.gkits:
+    description: View global kits
+    default: false
